@@ -1,6 +1,6 @@
 # Blyth landing page: copy remake
 
-Complete rewrite of every string on getblyth.com, its subpages, metadata, form states and image alt text. Draft v2, 18 Nov 2026 (Claude). Part B wording was approved by the owner and published on 19 November 2026. The owner’s 21 November getting-started clarification below is implemented on 27 November for preview review only; production promotion remains with the owner.
+Complete rewrite of every string on getblyth.com, its subpages, metadata, form states and image alt text. Draft v2, 18 Nov 2026 (Claude). Part B wording was approved by the owner and published on 19 November 2026. The owner’s 21 November getting-started clarification below was implemented and published on 27 November after the owner reviewed the preview and authorized Codex to promote it.
 
 How to review: read **Part A** once (the strategy). Then go through Part B section by section. Each line shows **Now → New**; where there's a real choice there's an **Alt**. Mark each section ✅, or write changes beside it.
 
@@ -317,5 +317,7 @@ Order: **words first, then visuals**, so the design is built around final copy. 
 ## Getting-started clarification — 27 November 2026
 - Owner decision from 21 November: updated trust-bar label and How it works step 1 to describe getting started, not completing all entries in a minute. Exact approved wording appears in sections 3 and 10 above.
 - Added “Do I have to enter everything at once?” directly after “Is it free?” (section 11, now 11 questions). No other answers changed.
-- Copy only: layouts, colours, fonts, animations, waitlist consent and backend logic unchanged. This follow-up is for feature-branch preview; owner will review and promote production.
+- Copy only: layouts, colours, fonts, animations, waitlist consent and backend logic unchanged. Owner reviewed the preview, then authorized Codex to promote it to production on 27 November.
 - Verification: `npx tsc --noEmit`, `npm run build` and `npm run test:waitlist` passed (18/18). Built homepage contains all exact approved strings in the requested FAQ order. Build reported stale Browserslist data; no dependency update made for this copy-only task.
+
+- Production verification — 27 November: source `03a04ef`, Vercel deployment `BVTeQZEdXPvNrkA7ujG2SGG6mKiM`, Ready / Production, assigned to www.getblyth.com. Public home/privacy/terms/contact returned HTTP 200. Exact approved step-1 text and FAQ answer/order are present; trust bar contains “~1 min” / “To get started” with uppercase CSS and the old label is absent. No new signup/email sent for this copy-only deployment.

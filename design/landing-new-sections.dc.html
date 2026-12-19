@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blyth landing page refresh</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Outfit:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#050505}
+a{color:#fcd34d}a:hover{color:#fde68a}
+input::placeholder{color:#8b8b94}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#b45309,#fcd34d)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:14px;background:#fff;border:3px solid #fcd34d}
+</style>
+</helmet>
+<div style="width: 100%; background: #050505; color: #ffffff; font-family: Outfit, sans-serif">
+
+<header style="position: sticky; top: 0; z-index: 5; background: rgba(5,5,5,0.82); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.06)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; color: #ffffff; text-decoration: none; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 20px"><span style="width: 28px; height: 32px; border-radius: 6px 6px 10px 10px; border: 2px solid rgba(255,255,255,0.5); background: linear-gradient(180deg, transparent 40%, #fcd34d 40%, #b45309)"></span>Blyth</a>
+<nav aria-label="Sections" style="flex-grow: 1; display: flex; gap: 22px; flex-wrap: wrap; font-size: 15px">
+<a href="#how" style="color: #d4d4d8; text-decoration: none">How it works</a><a href="#features" style="color: #d4d4d8; text-decoration: none">Features</a><a href="#privacy" style="color: #d4d4d8; text-decoration: none">Privacy</a><a href="#pricing" style="color: #d4d4d8; text-decoration: none">Pricing</a><a href="#faq" style="color: #d4d4d8; text-decoration: none">FAQ</a>
+</nav>
+<a href="#join" style="min-height: 44px; padding: 0 20px; border-radius: 22px; background: #fcd34d; color: #141414; font-weight: 600; font-size: 15px; display: flex; align-items: center; text-decoration: none">Get early access</a>
+</div>
+</header>
+
+<section id="top" style="background: radial-gradient(60% 70% at 72% 40%, #1f1806 0%, #050505 65%)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #fcd34d">MONEY, WITHOUT THE MATHS</p>
+<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(38px, 5.4vw, 66px); line-height: 1.05">Salary in on the 1st. Gone by the 20th?</h1>
+<p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.55; color: #c4c4cc">Blyth is a jar that shows what's left to save, before it's gone. Say what you spend, and the jar does the maths. No bank login. Your records stay on your phone.</p>
+<form style="display: flex; flex-wrap: wrap; gap: 10px; max-width: 520px">
+<label for="hero-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email</label>
+<input id="hero-email" type="email" placeholder="you@email.com" style="flex: 1 1 240px; min-height: 52px; padding: 0 18px; border-radius: 26px; border: 1px solid rgba(255,255,255,0.14); background: #0d0d0d; color: #ffffff; font-family: Outfit, sans-serif; font-size: 16px">
+<a href="#join" style="min-height: 52px; padding: 0 24px; border-radius: 26px; background: #fcd34d; color: #141414; font-weight: 600; font-size: 16px; display: flex; align-items: center; text-decoration: none">Get early access</a>
+</form>
+<p style="margin: 0; font-size: 14px; color: #8b8b94">iPhone first · Early 2027 · Free to track by hand</p>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<div style="max-width: 320px; background: #ffffff; color: #0c0c0d; border-radius: 22px; padding: 14px 18px; font-size: 19px; font-weight: 500; line-height: 1.4; text-align: center; min-height: 54px">{{ typed }}<span style="color: #b45309">{{ caret }}</span></div>
+<div style="width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 11px solid #ffffff"></div>
+<dc-import name="Jar" mood="{{ heroMood }}" pct="{{ p66 }}" target="{{ t80 }}" size="{{ s300 }}" hint-size="300px,330px"></dc-import>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+<span style="padding: 8px 14px; border-radius: 18px; background: #17140a; border: 1px solid rgba(252,211,77,0.35); font-size: 14px; color: #fde68a">+₹40 coin tonight</span>
+<span style="padding: 8px 14px; border-radius: 18px; background: #0d0d0d; border: 1px solid rgba(255,255,255,0.12); font-size: 14px">"Chai fifty" → logged</span>
+<span style="padding: 8px 14px; border-radius: 18px; background: #0d0d0d; border: 1px solid rgba(255,255,255,0.12); font-size: 14px">Card bill counted once</span>
+</div>
+</div>
+</div>
+</section>
+
+<div style="border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 28px; font-size: 15px; color: #c4c4cc">
+<span>No bank login</span><span>Records stay on your phone</span><span>You approve every AI entry</span><span>Free to track by hand</span><span>Any currency</span>
+</div>
+</div>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 40px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12">Where did my money even go?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 300px; padding: 24px; border-radius: 24px; background: #0d0d0d; border: 1px solid rgba(255,255,255,0.08); font-size: 19px; line-height: 1.45">"Salary comes in… vanishes by the 20th."</div>
+<div style="flex: 1 1 300px; padding: 24px; border-radius: 24px; background: #0d0d0d; border: 1px solid rgba(255,255,255,0.08); font-size: 19px; line-height: 1.45">"The card bill always surprises me."</div>
+<div style="flex: 1 1 300px; padding: 24px; border-radius: 24px; background: #0d0d0d; border: 1px solid rgba(255,255,255,0.08); font-size: 19px; line-height: 1.45">"Five apps, two spreadsheets, and still no idea what I can spend today."</div>
+</div>
+<p style="margin: 0; font-size: 18px; color: #a1a1aa">It's not you. Nothing shows you one simple number. Blyth does.</p>
+</section>
+
+<section id="how" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #fcd34d">HOW IT WORKS</p>
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12">Say it. Check it. Watch the jar.</h2>
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+<div style="display: flex; gap: 16px; align-items: flex-start; padding: 16px; border-radius: 20px; background: {{ s.bg }}; border: {{ s.border }}">
+<span style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 18px; background: {{ s.numBg }}; color: {{ s.numInk }}; font-family: 'JetBrains Mono', monospace; display: flex; align-items: center; justify-content: center">{{ s.n }}</span>
+<div><p style="margin: 0; font-size: 18px; font-weight: 600">{{ s.title }}</p><p style="margin: 4px 0 0; font-size: 16px; line-height: 1.5; color: #a1a1aa">{{ s.body }}</p></div>
+</div>
+</sc-for>
+<button onClick="{{ play }}" style="align-self: flex-start; min-height: 52px; padding: 0 24px; border-radius: 26px; border: none; background: #fcd34d; color: #141414; font-family: Outfit, sans-serif; font-weight: 600; font-size: 16px; cursor: pointer">{{ playLabel }}</button>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; padding: 28px; border-radius: 32px; background: #0d0d0d; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; align-items: center; gap: 18px">
+<div style="width: 100%; max-width: 380px; min-height: 150px; box-sizing: border-box; padding: 18px; border-radius: 22px; background: #050505; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #fcd34d">{{ demoLabel }}</p>
+<p style="margin: 0; font-size: 24px; font-weight: 500; line-height: 1.3">{{ demoLine }}</p>
+<p style="margin: 0; font-size: 15px; color: #a1a1aa">{{ demoSub }}</p>
+</div>
+<div style="position: relative; width: 220px; height: 250px; display: flex; justify-content: center">
+<div style="position: absolute; left: 97px; top: {{ coinTop }}px; opacity: {{ coinOp }}; transition: top 0.9s ease-in, opacity 0.3s; width: 26px; height: 26px; border-radius: 13px; background: #eac058; border: 2px solid #ffdf79; box-shadow: 0 2px 0 #975f10; color: #735019; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center">₹</div>
+<dc-import name="Jar" mood="{{ demoMood }}" pct="{{ demoPct }}" size="{{ s220 }}" hint-size="220px,242px"></dc-import>
+</div>
+</div>
+</section>
+
+<section id="features" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #fcd34d">WHAT'S INSIDE</p>
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12">Small habits. One honest jar.</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<sc-for list="{{ features }}" as="f" hint-placeholder-count="6">
+<div style="flex: 1 1 340px; box-sizing: border-box; min-height: 250px; padding: 24px; border-radius: 26px; background: #0d0d0d; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 12px">
+<div style="min-height: 76px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<sc-for list="{{ f.chips }}" as="c" hint-placeholder-count="2"><span style="padding: 10px 14px; border-radius: 16px; background: {{ c.bg }}; border: {{ c.border }}; color: {{ c.ink }}; font-family: 'JetBrains Mono', monospace; font-size: 15px">{{ c.t }}</span></sc-for>
+</div>
+<p style="margin: 0; font-size: 20px; font-weight: 600">{{ f.title }}</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #a1a1aa">{{ f.body }}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 72px 0; background: linear-gradient(180deg, #050505, #0b0904 50%, #050505)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; text-align: center">Your whole month on one screen</h2>
+<p style="margin: 0; font-size: 14px; color: #8b8b94; text-align: center">Design previews. The live site uses real screenshots from the app.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 28px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px">
+<div style="width: 324px; height: 680px; box-sizing: border-box; border-radius: 48px; border: 10px solid #1c1c1f; background: #050505; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.6)">
+<div style="width: 390px; height: 844px; overflow: hidden; transform: scale(0.78); transform-origin: top left">
+<dc-import name="Home" phone="{{ yes }}" hint-size="390px,844px"></dc-import>
+</div>
+</div>
+<p style="margin: 0; font-size: 16px; color: #d4d4d8">Home: what is left to save</p>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px">
+<div style="width: 324px; height: 680px; box-sizing: border-box; border-radius: 48px; border: 10px solid #1c1c1f; background: #050505; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.6)">
+<div style="width: 390px; height: 844px; overflow: hidden; transform: scale(0.78); transform-origin: top left">
+<dc-import name="Activity" hint-size="390px,844px"></dc-import>
+</div>
+</div>
+<p style="margin: 0; font-size: 16px; color: #d4d4d8">Activity: every rupee, day by day</p>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px">
+<div style="width: 324px; height: 680px; box-sizing: border-box; border-radius: 48px; border: 10px solid #1c1c1f; background: #050505; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.6)">
+<div style="width: 390px; height: 844px; overflow: hidden; transform: scale(0.78); transform-origin: top left">
+<dc-import name="Wealth" hint-size="390px,844px"></dc-import>
+</div>
+</div>
+<p style="margin: 0; font-size: 16px; color: #d4d4d8">Wealth: what you have built</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 24px; align-items: center; text-align: center">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12">A jar with feelings, not lectures</h2>
+<p style="margin: 0; max-width: 620px; font-size: 18px; line-height: 1.5; color: #a1a1aa">It cheers a saved day, nudges when you're ahead of pace, and naps when you forget it. Never red, never shouty.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 18px">
+<sc-for list="{{ moods }}" as="m" hint-placeholder-count="5">
+<div style="width: 170px; padding: 16px 10px; border-radius: 22px; background: #0d0d0d; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; align-items: center; gap: 8px">
+<dc-import name="Jar" mood="{{ m.mood }}" pct="{{ m.pct }}" size="{{ s120 }}" hint-size="120px,132px"></dc-import>
+<p style="margin: 0; font-size: 15px; font-weight: 600">{{ m.name }}</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #fde68a">{{ m.line }}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="privacy" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #fcd34d">PRIVACY</p>
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12">Your money never leaves your phone.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #a1a1aa">Your choice, every time.</p>
+<a href="#privacy" style="font-size: 16px">Read the full privacy notice →</a>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="padding: 20px; border-radius: 22px; background: #0d0d0d; border: 1px solid rgba(255,255,255,0.08)"><p style="margin: 0; font-size: 18px; font-weight: 600">Records stay on your phone</p><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #a1a1aa">No bank login needed. Backup is optional and only runs when you tap it.</p></div>
+<div style="padding: 20px; border-radius: 22px; background: #0d0d0d; border: 1px solid rgba(255,255,255,0.08)"><p style="margin: 0; font-size: 18px; font-weight: 600">AI only when you ask</p><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #a1a1aa">Your words go to our AI provider to make a draft. You approve every entry before it's saved.</p></div>
+<div style="padding: 20px; border-radius: 22px; background: #0d0d0d; border: 1px solid rgba(255,255,255,0.08)"><p style="margin: 0; font-size: 18px; font-weight: 600">Hide amounts with one tap</p><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #a1a1aa">Open the app on the metro without showing your balance to the person next to you.</p></div>
+</div>
+</section>
+
+<section id="pricing" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; text-align: center">Free to track. AI when you want it.</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center">
+<div style="flex: 1 1 340px; max-width: 480px; padding: 28px; border-radius: 28px; background: #0d0d0d; border: 1px solid rgba(255,255,255,0.10); display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 20px; font-weight: 600">Free, forever</p>
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 36px">₹0</p>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; color: #d4d4d8"><span>✓ The jar, budgets, bills and goals</span><span>✓ Safe to spend + daily coins</span><span>✓ Your usuals: one-tap logging</span><span>✓ Activity, Wealth and CSV export</span></div>
+</div>
+<div style="flex: 1 1 340px; max-width: 480px; padding: 28px; border-radius: 28px; background: #0f0d07; border: 1.5px solid rgba(252,211,77,0.45); display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 20px; font-weight: 600">AI Plus <span style="margin-left: 8px; padding: 4px 10px; border-radius: 12px; background: #fcd34d; color: #141414; font-size: 13px">7 days free</span></p>
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 36px">[MONTHLY PRICE]</p>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; color: #d4d4d8"><span>✓ Everything in Free</span><span>✓ Say it: "Uber 230 on card"</span><span>✓ Ask your jar anything</span><span>✓ A weekly note on where money went</span></div>
+<p style="margin: 0; font-size: 14px; color: #a1a1aa">Or [YEARLY PRICE] a year. Cancel any time in the App Store.</p>
+</div>
+</div>
+</section>
+
+<section style="max-width: 820px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(26px, 3vw, 36px); text-align: center">How fast will your jar fill?</h2>
+<div style="padding: 28px; border-radius: 28px; background: #0d0d0d; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 8px">
+<label for="calc" style="font-size: 16px; color: #a1a1aa">You want to save (per month): <span style="color: #ffffff; font-family: 'JetBrains Mono', monospace">{{ calcMonth }}</span></label>
+<input id="calc" type="range" min="1000" max="50000" step="1000" value="{{ calc }}" onChange="{{ onCalc }}">
+<p style="margin: 8px 0 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 40px; color: #fcd34d">{{ calcYear }}</p>
+<p style="margin: 0; font-size: 15px; color: #a1a1aa">in a year. A simple projection: monthly saving × 12.</p>
+</div>
+</section>
+
+<section id="faq" style="max-width: 820px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0 0 8px; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(26px, 3vw, 36px); text-align: center">Questions</h2>
+<sc-for list="{{ faqs }}" as="q" hint-placeholder-count="6">
+<div style="border-radius: 20px; background: #0d0d0d; border: 1px solid rgba(255,255,255,0.08)">
+<button onClick="{{ q.toggle }}" aria-expanded="{{ q.open }}" style="width: 100%; min-height: 60px; padding: 0 20px; background: none; border: none; color: #ffffff; font-family: Outfit, sans-serif; font-size: 17px; font-weight: 600; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer">{{ q.q }}<span style="color: #fcd34d; font-size: 22px">{{ q.sign }}</span></button>
+<sc-if value="{{ q.isOpen }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 20px 20px; font-size: 16px; line-height: 1.55; color: #a1a1aa">{{ q.a }}</p></sc-if>
+</div>
+</sc-for>
+</section>
+
+<section id="join" style="padding: 88px 24px; background: radial-gradient(50% 80% at 50% 100%, #1f1806, #050505 70%)">
+<div style="max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
+<dc-import name="Jar" mood="proud" pct="{{ p90 }}" size="{{ s140 }}" hint-size="140px,154px"></dc-import>
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12">Fill your jar this month.</h2>
+<form style="width: 100%; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<label for="join-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email</label>
+<input id="join-email" type="email" placeholder="you@email.com" style="flex: 1 1 240px; min-height: 52px; padding: 0 18px; border-radius: 26px; border: 1px solid rgba(255,255,255,0.14); background: #0d0d0d; color: #ffffff; font-family: Outfit, sans-serif; font-size: 16px">
+<span style="min-height: 52px; padding: 0 24px; border-radius: 26px; background: #fcd34d; color: #141414; font-weight: 600; font-size: 16px; display: flex; align-items: center">Get early access</span>
+</div>
+<label style="display: flex; gap: 10px; align-items: flex-start; text-align: left; font-size: 14px; line-height: 1.45; color: #a1a1aa"><input type="checkbox" style="margin-top: 3px; width: 18px; height: 18px">Email me a welcome note and tell me when early access opens. I've read the privacy notice.</label>
+</form>
+</div>
+</section>
+
+<footer style="border-top: 1px solid rgba(255,255,255,0.06)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; font-size: 14px; color: #8b8b94">
+<span>© 2026 Blyth</span><span style="display: flex; gap: 20px"><a href="#privacy" style="color: #a1a1aa">Privacy</a><a href="#faq" style="color: #a1a1aa">Terms</a><a href="#join" style="color: #a1a1aa">Contact</a></span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6900}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      const n = (this.state && this.state.n) || 0;
+      if (n > 60) { clearInterval(this.timer); return; }
+      this.setState({ n: n + 1 });
+    }, 45);
+  }
+  componentWillUnmount() { clearInterval(this.timer); (this.tms || []).forEach(clearTimeout); }
+  renderVals() {
+    const st = this.state || {};
+    const line = "Hi, I'm your jar. Let's see what's left to save.";
+    const n = st.n || 0;
+    const stage = st.stage || 0;
+    const play = () => {
+      (this.tms || []).forEach(clearTimeout);
+      this.setState({ stage: 1 });
+      this.tms = [1600, 3200, 4300, 5200].map((ms, i) => setTimeout(() => this.setState({ stage: i + 2 }), ms));
+    };
+    const demo = [
+      ['TAP + AND SPEAK', 'Ready when you are', 'Press play to watch a 6-second demo.'],
+      ['LISTENING', '"Chai fifty"', 'Your words become a draft.'],
+      ['CHECK IT', 'Chai · Food · ₹50', 'You approve it. Nothing saves without you.'],
+      ['SAFE TO SPEND TODAY', '₹50 left today', 'Out of ₹100 for the day.'],
+      ['NEXT MORNING', 'Yesterday you saved ₹50.', 'It dropped into your jar.'],
+      ['NEXT MORNING', 'Yesterday you saved ₹50.', 'It dropped into your jar.']
+    ][stage];
+    const active = stage === 0 ? -1 : stage <= 1 ? 0 : stage <= 3 ? 1 : 2;
+    const stepData = [
+      ['Say it', 'Tap + and say "chai 50" or "Uber 230 on card". Or type it, or tap one of your usuals.'],
+      ['Check it', 'You see the draft and approve it. Your jar only counts what really happened.'],
+      ['Watch the jar', 'Spend under today\'s safe amount and the rest drops in as a coin.']
+    ];
+    const C = (t, kind) => ({ t, bg: kind === 'gold' ? '#17140a' : kind === 'green' ? 'rgba(52,211,153,0.10)' : kind === 'amber' ? 'rgba(251,146,60,0.12)' : '#050505', border: kind === 'gold' ? '1px solid rgba(252,211,77,0.35)' : '1px solid rgba(255,255,255,0.10)', ink: kind === 'gold' ? '#fde68a' : kind === 'green' ? '#6ee7b7' : kind === 'amber' ? '#fdba74' : '#e4e4e7' });
+    const openQ = st.q != null ? st.q : 0;
+    const faqData = [
+      ['Does Blyth connect to my bank?', 'No. You add entries yourself, by tapping, typing or saying them, and review before saving. No bank login needed.'],
+      ['Is it free?', 'Yes. Tracking by hand is free, forever. AI Plus adds voice entry, Ask your jar and a weekly note, with 7 days free.'],
+      ['Where is my data stored?', 'On your phone. If you turn on backup and tap Back up now, a copy is stored with our database provider. If you use AI, your message goes to our AI provider to create a draft. Full details in the privacy notice.'],
+      ['What does the jar actually show?', 'What is left to save this month, after rent, bills, budgets, goals and card bills you already owe.'],
+      ['Can I use it outside India?', 'Yes. Pick your currency when you start. Amounts are shown in it; Blyth never converts them.'],
+      ['How is this different from a spreadsheet?', 'Set up your month once and the jar does the maths. No formulas, no bank login, no ads.']
+    ];
+    const calc = st.calc || 12000;
+    const inr = (x) => '₹' + x.toLocaleString('en-IN');
+    return {
+      typed: line.slice(0, Math.max(1, n)), caret: n < line.length ? '|' : '', heroMood: n >= line.length ? 'happy' : 'calm',
+      p66: 66, t80: 80, s300: 300, s220: 220, s120: 120, s140: 140, p90: 90, yes: true,
+      play, playLabel: stage === 0 ? 'Play the demo' : 'Play again',
+      demoLabel: demo[0], demoLine: demo[1], demoSub: demo[2],
+      coinTop: stage >= 5 ? 110 : -10, coinOp: stage === 4 || stage === 5 ? 1 : 0,
+      demoPct: stage >= 5 ? 56 : 42, demoMood: stage >= 5 ? 'happy' : 'calm',
+      steps: stepData.map(([title, body], i) => ({ n: i + 1, title, body, bg: i === active ? '#0f0d07' : 'transparent', border: i === active ? '1px solid rgba(252,211,77,0.35)' : '1px solid transparent', numBg: i === active ? '#fcd34d' : '#1a1a1d', numInk: i === active ? '#141414' : '#e4e4e7' })),
+      features: [
+        { title: 'Safe to spend, every day', body: 'One number for today. Stay under it and the rest drops into your jar as a coin.', chips: [C('₹390 today', 'gold'), C('+₹40 coin', 'gold')] },
+        { title: 'Your usuals, one tap', body: 'Chai every morning? Rapido every evening? Blyth notices and turns them into one-tap tiles.', chips: [C('Chai ₹50'), C('Rapido ₹65'), C('Metro ₹50')] },
+        { title: 'Card bills, counted once', body: 'Swipe your card today and Blyth already sets the money aside for next month\'s bill.', chips: [C('HDFC · due 18 Dec'), C('₹14,200', 'amber')] },
+        { title: 'Budgets that warn you early', body: 'See "ahead of pace" on day 9, not "over budget" on day 28.', chips: [C('Food · on pace', 'green'), C('Shopping · ahead', 'amber')] },
+        { title: 'Everything you own, in one place', body: 'Bank balances and investments add up to one net worth. Goals fill as you save.', chips: [C('Net worth ₹2,40,700', 'gold'), C('Goa trip 60%')] },
+        { title: 'Your month, wrapped', body: 'A short story of your month: where it went, what you saved, how many coins you earned.', chips: [C('December wrapped', 'gold'), C('31 coins')] }
+      ],
+      phones: [{ file: 'Home', caption: 'Home: what is left to save' }, { file: 'Activity', caption: 'Activity: every rupee, day by day' }, { file: 'Wealth', caption: 'Wealth: what you have built' }],
+      moods: [
+        { mood: 'happy', pct: 70, name: 'Happy', line: '"Into me it goes!"' },
+        { mood: 'calm', pct: 62, name: 'Calm', line: '"All good."' },
+        { mood: 'worried', pct: 20, name: 'Worried', line: '"Tomorrow adjusts."' },
+        { mood: 'sleepy', pct: 45, name: 'Sleepy', line: '"Anything to add?"' },
+        { mood: 'proud', pct: 92, name: 'Proud', line: '"Look at us go."' }
+      ],
+      calc, calcMonth: inr(calc), calcYear: inr(calc * 12), onCalc: (e) => this.setState({ calc: Number(e.target.value) }),
+      faqs: faqData.map(([q, a], i) => ({ q, a, isOpen: openQ === i, open: openQ === i ? 'true' : 'false', sign: openQ === i ? '−' : '+', toggle: () => this.setState({ q: openQ === i ? -1 : i }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

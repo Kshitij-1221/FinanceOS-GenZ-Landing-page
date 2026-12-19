@@ -104,3 +104,8 @@ Read LANDING-REFRESH-PLAN.md in Landing-Page-v1. Keep the live site's look exact
 - the copy updates
 Use design/landing-new-sections.dc.html only for the content of the new sections, not their styling. Run lint and build. Make a Vercel preview deploy only; do not promote to production. Stage explicit paths only on feature/supabase-waitlist. Report the preview URL, the files changed and the before/after for each section.
 ```
+
+## Production record · 19 December 2026
+- Owner-authorized Vercel promotion of Ready preview HD5fWXKq23NypeYLfmP2fNv8x5CS from feature/supabase-waitlist, source `d272fe6c7f590165d430500ba1b0cff7fc76c438`.
+- [Production dpl_6X9KFDuAEnuJCrPm7K3TeKCGWxaR](https://vercel.com/kshitij-gupta-vr-projects/finance-os-gen-z-landing-page/6X9KFDuAEnuJCrPm7K3TeKCGWxaR) created at 23:32:38 IST per Vercel, observed Ready and Current. getblyth.com redirects to www.getblyth.com.
+- Live checks passed for the headline, both moving waves, v4 playback and all four highlights, Chai + Swiggy → End the day (₹100 coin, jar ₹28,083), Features, Why Blyth, Pricing, FAQ and absence of “Free to track”. No horizontal page overflow at 320, 375, 390 or 430 px. Home, privacy, terms and contact returned 200. No waitlist submission.

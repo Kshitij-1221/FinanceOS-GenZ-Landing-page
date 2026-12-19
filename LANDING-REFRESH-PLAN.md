@@ -9,6 +9,7 @@
 - Pricing section: yes ("7 days free. Then one simple plan.", pricing at launch). Jar moods section: not now.
 - Facts fixed: no "Free to track" anywhere (trial decision 9 Dec), FAQ pricing/account/currency answers, privacy checklist adds app lock + hide amounts, budget visual uses pace colours (no amber).
 - Do not show features before they ship (reminders, Siri, share-from-PhonePe stay off the page until released). No prices until App Store prices exist.
+- Later 19 Dec, owner feedback round 2: hero is minimal (headline, one line "Your money in one place. Blyth does the maths.", one button, one mono fact line, one gold jar with floating chips, faint grid). Trust bar, Problem and Solution removed. Features become a bento grid; the big "Say it, type it, or scan it" tile animates Speak (waveform) → Scan (sweeping light over a UPI screenshot) → Type. Logo is the jar alone, no square (favicon/apple icon stay square). Landing jars get the app's silver lid. Demo video re-recorded in the Espresso theme with the jar above half (demo month salary ₹90,000), and ends with a glimpse of Activity and Wealth.
 - The recording and the old screenshots come from the Simulator demo month (More → Developer → Load demo month), never a real ledger.
 
 ---

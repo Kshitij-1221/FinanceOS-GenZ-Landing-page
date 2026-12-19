@@ -67,7 +67,7 @@ export function TryIt() {
         </Reveal>
         <Reveal delay={140}>
           <p className="mt-4 text-fg-muted" style={{ fontSize: 16, lineHeight: 1.55, maxWidth: 520 }}>
-            Tap what you spent today, then end the day. Made-up numbers; the app does this with yours.
+            Tap what you spent, then end the day.
           </p>
         </Reveal>
 

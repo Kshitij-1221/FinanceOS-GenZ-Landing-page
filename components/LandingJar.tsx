@@ -141,6 +141,12 @@ export function LandingJar({
             <stop offset="55%"  stopColor="#fcd34d" />
             <stop offset="100%" stopColor="#b45309" />
           </radialGradient>
+          <linearGradient id={`${idSeed}-lid`} x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0"   stopColor="#8c8977" />
+            <stop offset=".2"  stopColor="#e8e4cc" />
+            <stop offset=".6"  stopColor="#999582" />
+            <stop offset="1"   stopColor="#d6d2b9" />
+          </linearGradient>
           <clipPath id={`${idSeed}-clip`}>
             <path d={JAR_PATH} />
           </clipPath>
@@ -149,26 +155,15 @@ export function LandingJar({
         {/* Floor shadow */}
         <ellipse cx={100} cy={210} rx={62} ry={6} fill={`url(#${idSeed}-floor)`} />
 
-        {/* Lid — dark band + smaller knob */}
-        <g>
-          <rect
-            x={58} y={38} width={84} height={9} rx={2.5}
-            fill="rgba(26,26,28,0.92)"
-            stroke="rgba(255,255,255,0.10)" strokeWidth={1.2}
-          />
-          <rect
-            x={85} y={30} width={30} height={7} rx={1.5}
-            fill="rgba(26,26,28,0.92)"
-            stroke="rgba(255,255,255,0.10)" strokeWidth={1.2}
-          />
-        </g>
+        {/* Lid — silver, same as the app's jar (owner 19 Dec 2026) */}
+        <rect x={54} y={33} width={92} height={15} rx={5} fill={`url(#${idSeed}-lid)`} />
 
         {/* Glass body */}
         <path
           d={JAR_PATH}
-          fill="rgba(255,255,255,0.025)"
-          stroke="rgba(255,255,255,0.22)"
-          strokeWidth={1.2}
+          fill="rgba(255,255,255,0.03)"
+          stroke="rgba(255,255,255,0.55)"
+          strokeWidth={3}
         />
 
         {/* Clipped contents */}

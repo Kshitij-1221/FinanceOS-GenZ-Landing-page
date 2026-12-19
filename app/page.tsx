@@ -5,9 +5,6 @@
 
 import { Nav } from '@/components/Nav';
 import { HeroV2 } from '@/components/HeroV2';
-import { TrustBarV2 } from '@/components/TrustBarV2';
-import { Problem } from '@/components/sections/Problem';
-import { Solution } from '@/components/sections/Solution';
 import { WatchItWork } from '@/components/sections/WatchItWork';
 import { TryIt } from '@/components/sections/TryIt';
 import { FeaturesGrid } from '@/components/sections/FeaturesGrid';
@@ -24,9 +21,6 @@ export default function Page() {
       <Nav />
       <main>
         <HeroV2 />
-        <TrustBarV2 />
-        <Problem />
-        <Solution />
         <WatchItWork />
         <TryIt />
         <FeaturesGrid />

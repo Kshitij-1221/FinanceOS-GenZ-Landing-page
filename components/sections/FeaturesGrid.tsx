@@ -37,44 +37,41 @@ type Item = {
   kicker: string;
   body: string;
   visual: React.ReactNode;
+  /** Bento: the big tile spans two columns with a taller visual. */
+  big?: boolean;
 };
 
 const FEATURES: Item[] = [
   {
+    title: "Say it, type it, or scan it",
+    kicker: "Add in seconds",
+    body: "Speak, tap a usual, or drop in a UPI screenshot. You check, then save.",
+    visual: <FeatureAddModes />,
+    big: true,
+  },
+  {
     title: "Safe to spend, every day",
     kicker: "Today",
-    body: "One number for today. Stay under it and the rest drops into your jar as a coin.",
+    body: "One number for today. What's left becomes a coin.",
     visual: <FeatureJarPulse />,
   },
   {
-    title: "Say it, type it, or scan it",
-    kicker: "Add in seconds",
-    body: "Say \"Swiggy 320 on card\", tap one of your usuals, or drop in a UPI payment screenshot. You check, then save.",
-    visual: <FeatureAI />,
-  },
-  {
-    title: "Budgets that warn you early",
+    title: "Budgets that warn early",
     kicker: "Budgets",
-    body: "See \"ahead of pace\" on day 9, not \"over budget\" on day 28.",
+    body: "\"Ahead of pace\" on day 9, not \"over\" on day 28.",
     visual: <FeatureEnvelopes />,
   },
   {
     title: "Card bills, counted once",
     kicker: "Credit cards",
-    body: "Swipe your card today and Blyth sets the money aside for next month's bill, so nothing is counted twice.",
+    body: "Swipe today, already set aside for next month's bill.",
     visual: <FeatureCardBill />,
   },
   {
-    title: "Everything you own, one number",
+    title: "Net worth and goals",
     kicker: "Wealth",
-    body: "Bank accounts, SIPs, FDs and gold add up to your net worth, without a spreadsheet.",
+    body: "Bank, SIPs, FDs and gold in one number. Goals fill as you save.",
     visual: <FeaturePortfolio />,
-  },
-  {
-    title: "Goals you can watch fill",
-    kicker: "Goals",
-    body: "Goa trip, new laptop, emergency fund. Set a target, add money when you can, and watch it fill.",
-    visual: <FeatureGoals />,
   },
 ];
 
@@ -105,7 +102,7 @@ export function FeaturesGrid() {
 
         <div className="features-grid mt-14">
           {FEATURES.map((f, i) => (
-            <Reveal key={f.title} delay={i * 80} y={20}>
+            <Reveal key={f.title} delay={i * 80} y={20} className={f.big ? 'feat-span2' : undefined}>
               <FeatureCard {...f} />
             </Reveal>
           ))}
@@ -116,17 +113,17 @@ export function FeaturesGrid() {
 }
 
 // ── FeatureCard ──────────────────────────────────────────────────────
-function FeatureCard({ title, kicker, body, visual }: Item) {
+function FeatureCard({ title, kicker, body, visual, big }: Item) {
   return (
     <article
-      className="feat-card glass-card relative flex flex-col overflow-hidden p-5"
-      style={{ minHeight: 320 }}
+      className="feat-card glass-card relative flex h-full flex-col overflow-hidden p-5"
+      style={{ minHeight: 300 }}
     >
       {/* Visual tile */}
       <div
         className="feat-visual relative mb-4 flex items-center justify-center overflow-hidden"
         style={{
-          height: 132,
+          height: big ? 190 : 132,
           borderRadius: 14,
           background:
             'linear-gradient(180deg, rgba(252,211,77,0.04), rgba(212,175,55,0))',
@@ -160,6 +157,78 @@ function FeatureCard({ title, kicker, body, visual }: Item) {
         {body}
       </p>
     </article>
+  );
+}
+
+// ── FeatureAddModes — Speak / Scan / Type, cycling (owner 19 Dec 2026) ─
+const MODES = ['Speak', 'Scan', 'Type'] as const;
+function FeatureAddModes() {
+  const [m, setM] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const id = window.setInterval(() => setM((x) => (x + 1) % MODES.length), 3400);
+    return () => window.clearInterval(id);
+  }, []);
+  return (
+    <div className="addm relative flex h-full w-full items-center gap-5 px-5">
+      {/* Mode switch */}
+      <div className="addm-tabs absolute left-1/2 top-3 flex -translate-x-1/2 gap-1 rounded-full p-1" role="presentation">
+        {MODES.map((name, i) => (
+          <span key={name} className={`addm-tab ${i === m ? 'addm-tab--on' : ''}`}>{name}</span>
+        ))}
+      </div>
+
+      {/* Stage */}
+      <div className="relative mt-6 h-[118px] flex-1">
+        {/* Speak: live waveform + words */}
+        <div className={`addm-pane ${m === 0 ? 'addm-pane--on' : ''}`} aria-hidden={m !== 0}>
+          <div className="flex h-[52px] items-center justify-center gap-[3px]">
+            {Array.from({ length: 28 }).map((_, i) => (
+              <span key={i} className="addm-bar" style={{ animationDelay: `${(i % 9) * 0.09}s`, height: `${18 + ((i * 37) % 30)}px` }} />
+            ))}
+          </div>
+          <div className="addm-words mt-3 text-center text-fg" style={{ fontSize: 15 }}>
+            &ldquo;Swiggy <b className="text-gold-soft">320</b> on card&rdquo;
+          </div>
+        </div>
+
+        {/* Scan: UPI screenshot with a sweeping light */}
+        <div className={`addm-pane ${m === 1 ? 'addm-pane--on' : ''}`} aria-hidden={m !== 1}>
+          <div className="addm-shot relative mx-auto overflow-hidden">
+            <div className="text-[9px] font-bold uppercase tracking-[0.18em] text-fg-muted">Payment successful</div>
+            <div className="font-display mt-1 text-fg-strong" style={{ fontSize: 22, fontWeight: 800 }}>₹320</div>
+            <div className="mt-0.5 text-fg-muted" style={{ fontSize: 11 }}>Paid to Swiggy · 19 Dec, 9:12 PM</div>
+            <div className="mt-2 h-1.5 w-3/4 rounded-full bg-white/10" />
+            <div className="mt-1.5 h-1.5 w-1/2 rounded-full bg-white/10" />
+            <span className="addm-scanline" aria-hidden="true" />
+          </div>
+        </div>
+
+        {/* Type: amount rolling in */}
+        <div className={`addm-pane ${m === 2 ? 'addm-pane--on' : ''}`} aria-hidden={m !== 2}>
+          <div className="flex h-full flex-col items-center justify-center">
+            <div className="font-display text-fg-strong" style={{ fontSize: 44, fontWeight: 800, letterSpacing: '-0.03em' }}>
+              ₹<span className="addm-digit" style={{ animationDelay: '0.1s' }}>3</span><span className="addm-digit" style={{ animationDelay: '0.45s' }}>2</span><span className="addm-digit" style={{ animationDelay: '0.8s' }}>0</span>
+            </div>
+            <div className="mt-2 flex gap-1.5">
+              {['Food', 'Transport', 'Shopping'].map((c, i) => (
+                <span key={c} className={`addm-cat ${i === 0 ? 'addm-cat--on' : ''}`}>{c}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Result: the draft you review */}
+      <div className="addm-draft hidden shrink-0 sm:block" key={m}>
+        <div className="text-[9.5px] font-bold uppercase tracking-[0.2em] text-gold-soft">Ready to review</div>
+        <div className="mt-2 flex items-center justify-between gap-4 text-fg-strong" style={{ fontSize: 14, fontWeight: 600 }}>
+          <span>Swiggy</span><span className="font-mono">₹320</span>
+        </div>
+        <div className="mt-1 text-fg-muted" style={{ fontSize: 11.5 }}>Food · {m === 0 ? 'Card' : 'UPI'} · Today</div>
+        <div className="addm-save mt-3 rounded-lg text-center" style={{ fontSize: 12, fontWeight: 700, padding: '7px 0' }}>Save ✓</div>
+      </div>
+    </div>
   );
 }
 
@@ -266,43 +335,6 @@ function FeatureEnvelopes() {
   );
 }
 
-// ── FeatureGoals — 3 tiny jars ───────────────────────────────────────
-function FeatureGoals() {
-  const goals = [
-    { pct: 84, label: 'Goa' },
-    { pct: 41, label: 'Laptop' },
-    { pct: 22, label: 'Safety' },
-  ];
-  return (
-    <div className="flex items-end gap-3.5">
-      {goals.map((g, i) => (
-        <div key={g.label} className="flex flex-col items-center gap-1.5">
-          <LandingJar
-            pct={g.pct}
-            size={58}
-            coins={2}
-            glow="none"
-            sparkles={false}
-            withScale={false}
-            idSeed={`ft-g${i}`}
-          />
-          <span
-            className="text-fg-muted"
-            style={{
-              fontSize: 9.5,
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-              fontWeight: 600,
-            }}
-          >
-            {g.label}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 // ── FeaturePortfolio — mini area chart ───────────────────────────────
 function FeaturePortfolio() {
   const pts = [38, 44, 41, 56, 52, 64, 72, 78, 84];
@@ -354,47 +386,6 @@ function FeaturePortfolio() {
         />
         <circle cx={xs[xs.length - 1]} cy={ys[ys.length - 1]} r={3.5} fill="#fcd34d" />
       </svg>
-    </div>
-  );
-}
-
-// ── FeatureAI — insight bubble (re-skinned from purple to gold) ──────
-function FeatureAI() {
-  return (
-    <div
-      className="w-[88%] rounded-xl"
-      style={{
-        padding: 12,
-        background: 'rgba(252,211,77,0.08)',
-        border: '1px solid rgba(252,211,77,0.22)',
-      }}
-    >
-      <div className="mb-1.5 flex items-center gap-1.5">
-        <span
-          aria-hidden="true"
-          className="inline-block rounded-full"
-          style={{
-            width: 6,
-            height: 6,
-            background: '#fcd34d',
-            boxShadow: '0 0 8px rgba(252,211,77,0.8)',
-          }}
-        />
-        <span
-          className="text-gold-soft"
-          style={{
-            fontSize: 9.5,
-            fontWeight: 700,
-            letterSpacing: '0.2em',
-            textTransform: 'uppercase',
-          }}
-        >
-          Ready to review
-        </span>
-      </div>
-      <div className="text-fg" style={{ fontSize: 12.5, lineHeight: 1.5 }}>
-        &quot;Chai ₹50 · Cab ₹180&quot; → 2 entries to review
-      </div>
     </div>
   );
 }

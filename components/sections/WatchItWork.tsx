@@ -5,8 +5,8 @@
  * with three steps that light up in time with the video (owner decision
  * 19 Dec 2026: replaces the static screenshots and the old How it works).
  *
- * The clip: Home (₹311 safe today) → + → Type ₹180 Food → Saved → Home now
- * shows ₹131 safe. Recorded from the Release Simulator build with an
+ * The clip (Espresso theme): Home (₹255 safe today) → + → Type ₹120 Food →
+ * Saved → Home ₹135 safe → Activity → Wealth. Recorded from the Release Simulator build with an
  * invented demo month; no real ledger.
  *
  * Reduce Motion: the video does not autoplay; the poster shows and a play
@@ -18,9 +18,9 @@ import { Overline } from '../Overline';
 import { Reveal } from '../Reveal';
 
 const STEPS = [
-  { from: 0, to: 9, title: 'Say it or type it', body: 'Tap +, then say "Swiggy 320 on card" or type the amount. Your usuals are one tap.' },
-  { from: 9, to: 13, title: 'Check, then save', body: 'Nothing saves without your OK. Undo is right there.' },
-  { from: 13, to: 99, title: 'Blyth does the maths', body: "Today's safe amount drops from ₹311 to ₹131. Stay under it and the rest becomes a coin in your jar tonight." },
+  { from: 0, to: 7.3, title: 'Say it or type it', body: 'Tap +, say "Swiggy 320" or type it.' },
+  { from: 7.3, to: 11.6, title: 'Check, then save', body: 'Nothing saves without your OK.' },
+  { from: 11.6, to: 99, title: 'Blyth does the maths', body: 'Safe to spend drops from ₹255 to ₹135. Activity and Wealth are already up to date.' },
 ] as const;
 
 export function WatchItWork() {
@@ -82,13 +82,13 @@ export function WatchItWork() {
               <div className="relative overflow-hidden bg-bg-base" style={{ width: 280, height: 608, borderRadius: 38 }}>
                 <video
                   ref={videoRef}
-                  src="/video/blyth-demo.mp4"
-                  poster="/video/blyth-demo-poster.jpg"
+                  src="/video/blyth-app-demo.mp4"
+                  poster="/video/blyth-app-demo.jpg"
                   muted
                   loop
                   playsInline
                   preload="metadata"
-                  aria-label="Recording of the Blyth app: adding ₹180 for food, then Home shows ₹131 safe to spend today"
+                  aria-label="Recording of the Blyth app: adding ₹120 for food, Home then shows ₹135 safe to spend today, then Activity and Wealth"
                   className="h-full w-full"
                   style={{ objectFit: 'cover', objectPosition: 'top' }}
                 />
@@ -166,8 +166,8 @@ export function WatchItWork() {
             })}
           </ol>
           <Reveal delay={480}>
-            <p className="mt-5 text-fg-muted" style={{ fontSize: 12 }}>
-              The real app, recorded with a made-up demo month.
+            <p className="font-mono mt-5 text-fg-muted" style={{ fontSize: 10.5, letterSpacing: '0.16em', textTransform: 'uppercase' }}>
+              Real app · made-up demo month
             </p>
           </Reveal>
         </div>

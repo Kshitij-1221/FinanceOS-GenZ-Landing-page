@@ -89,7 +89,7 @@ export function Privacy() {
                 textWrap: 'pretty',
               }}
             >
-              Your records live on your phone. Backup is optional; nothing uploads until you tap <em>Back up now</em>. AI is optional too: when you use it, your message (and voice recording) goes to OpenAI to create a draft you review. Rather skip AI? Everything works without it.
+              Your records live on your phone. Backup uploads only when you tap <em>Back up now</em>. When you use voice or AI, that message goes to OpenAI to make a draft you review.
             </p>
           </Reveal>
 

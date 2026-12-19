@@ -10,7 +10,6 @@ import { Reveal } from '../Reveal';
 const ROWS = [
   { topic: 'What it tells you', them: 'Where your money went', us: "What you'll save this month, and what's safe to spend today" },
   { topic: 'Your whole picture', them: 'Spending only', us: 'Spending, bills, SIPs, FDs, bank accounts and goals' },
-  { topic: 'The maths', them: 'You still do it, or a spreadsheet does', us: 'Blyth does it' },
   { topic: 'Budgets', them: '"Over budget" once it\'s too late', us: '"Ahead of pace" while you can still fix it' },
   { topic: 'Credit cards', them: 'Often counted twice: the swipe and the bill', us: 'Counted once' },
   { topic: 'To get started', them: 'Often bank login or SMS access', us: 'Neither. About a minute' },

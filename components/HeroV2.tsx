@@ -8,8 +8,8 @@
  *   2. Two large "watermark" jars cropped by the left/right edges,
  *      drifting with the mouse and slowly breathing their fill levels
  *   3. Centred content channel (minimal, owner 19 Dec 2026): headline,
- *      one short line, one button, one mono fact line, and two small glass
- *      chips riding on the side jars (desktop only)
+ *      one short line, one button, one mono fact line. The side jars are
+ *      exactly the live site's original animation (owner asked to keep it).
  *
  * History
  *   v1 had two purple→blue stat pills connected by an SVG chain, plus a
@@ -86,7 +86,7 @@ export function HeroV2() {
       style={{
         paddingTop: 100,
         paddingBottom: 60,
-        minHeight: 'max(640px, min(100vh, 880px))',
+        minHeight: 720,
         overflow: 'clip',
       }}
     >
@@ -141,14 +141,6 @@ export function HeroV2() {
           dropping={false}
           idSeed="v2R"
         />
-      </div>
-
-      {/* Glass chips riding on the side jars (desktop only) */}
-      <div className="hero-side-chip hero-side-chip--left" style={{ transform: leftJarTx }} aria-hidden="true">
-        <div className="hero3-chip-inner"><span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: 'var(--success, #10b981)', boxShadow: '0 0 10px #10b981' }} /><span className="text-fg-muted">Safe today</span><span className="font-mono font-semibold text-fg-strong">₹255</span></div>
-      </div>
-      <div className="hero-side-chip hero-side-chip--right" style={{ transform: rightJarTx }} aria-hidden="true">
-        <div className="hero3-chip-inner" style={{ animationDelay: '1.4s' }}><span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: '#fcd34d', boxShadow: '0 0 10px #fcd34d' }} /><span className="text-fg-muted">Coin tonight</span><span className="font-mono font-semibold text-fg-strong">+₹135</span></div>
       </div>
 
       {/* Centre content channel */}

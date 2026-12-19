@@ -5,7 +5,7 @@
  * with three steps that light up in time with the video (owner decision
  * 19 Dec 2026: replaces the static screenshots and the old How it works).
  *
- * The clip (Espresso theme, ~23 s): Home (₹255 safe) → + → Type ₹120 Food →
+ * The clip (Espresso theme, ~25 s, smooth scrolls): Home (₹255 safe) → + → Type ₹120 Food →
  * Saved → Home ₹135 → month receipt → Activity → Wealth goals and banks. Recorded from the Release Simulator build with an
  * invented demo month; no real ledger.
  *
@@ -18,10 +18,10 @@ import { Overline } from '../Overline';
 import { Reveal } from '../Reveal';
 
 const STEPS = [
-  { from: 0, to: 5.8, title: 'Say it or type it', body: 'Tap +, say "Swiggy 320" or type it.' },
-  { from: 5.8, to: 7.0, title: 'Check, then save', body: 'Nothing saves without your OK.' },
-  { from: 7.0, to: 13.0, title: 'Blyth does the maths', body: "Safe to spend drops to ₹135, and the month's receipt shows where every rupee sits." },
-  { from: 13.0, to: 99, title: 'Everything in one place', body: 'Activity, goals and bank accounts, already up to date.' },
+  { from: 0, to: 7.0, title: 'Say it or type it', body: 'Tap +, say "Swiggy 320" or type it.' },
+  { from: 7.0, to: 8.0, title: 'Check, then save', body: 'Nothing saves without your OK.' },
+  { from: 8.0, to: 14.6, title: 'Blyth does the maths', body: "Safe to spend drops to ₹135, and the month's receipt shows where every rupee sits." },
+  { from: 14.6, to: 99, title: 'Everything in one place', body: 'Activity, goals and bank accounts, already up to date.' },
 ] as const;
 
 export function WatchItWork() {
@@ -83,12 +83,12 @@ export function WatchItWork() {
               <div className="relative overflow-hidden bg-bg-base" style={{ width: 280, height: 608, borderRadius: 38 }}>
                 <video
                   ref={videoRef}
-                  src="/video/blyth-demo-v3.mp4"
-                  poster="/video/blyth-demo-v3.jpg"
+                  src="/video/blyth-demo-v4.mp4"
+                  poster="/video/blyth-demo-v4.jpg"
                   muted
                   loop
                   playsInline
-                  preload="metadata"
+                  preload="auto"
                   aria-label="Recording of the Blyth app: adding ₹120 for food, Home shows ₹135 safe to spend and the month receipt, then Activity, goals and bank accounts"
                   className="h-full w-full"
                   style={{ objectFit: 'cover', objectPosition: 'top' }}

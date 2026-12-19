@@ -35,15 +35,15 @@ import { Reveal } from '../Reveal';
 
 const ITEMS = [
   { q: "Does Blyth connect to my bank?", a: "No. You add entries yourself, by tapping, typing or saying them, and review before saving. No bank login needed." },
-  { q: "Is it free?", a: "Yes. Tracking by hand is free. AI entry comes with a free allowance. A paid AI plan isn't available yet; if one comes, you'll see the price before anything is charged." },
+  { q: "Is it free?", a: "Blyth is free for 7 days with everything unlocked. After that, one plan (monthly or yearly) keeps it going; you'll see the price before anything is charged. If you don't subscribe, your records stay yours: you can still open the app, see them and export them." },
   { q: "Do I have to enter everything at once?", a: "No. Start with your salary and a target, and add the rest over time. The jar updates as you go." },
   { q: "Where is my data stored?", a: "On your phone. If you use backup and tap Back up now, a copy is stored with our database provider, Supabase. If you use AI, your message (and voice recording) goes to OpenAI to create a draft. Joining this list stores only your email. Full details in the privacy notice." },
   { q: "What if I lose my phone?", a: "If you've backed up, sign in on your new phone and restore. Without a backup, your records stay only on the old device, so back up now and then." },
-  { q: "Do I need an account?", a: "Not for tracking by hand. An email sign-in is only needed for AI entry and backup." },
+  { q: "Do I need an account?", a: "Just your email. You sign in with a one-time code when your free trial starts. No password, no phone number." },
   { q: "What does the jar actually show?", a: "What's left this month after your bills, SIPs, budgets and any overspending. Your month-end savings forecast sits beside it. It's an estimate from what you record, not a bank balance; Blyth never moves money." },
-  { q: "How is this different from a spreadsheet or other apps?", a: "Set up your month once, and the jar does the maths. No formulas to maintain, no bank login, no ads." },
+  { q: "How is this different from a spreadsheet or an expense tracker?", a: "A spreadsheet needs you to keep the formulas going. An expense tracker tells you where your money went. Blyth does the maths for you and shows two things: everything you own (bank accounts, SIPs, FDs, goals) and what you're on track to save this month, after bills and budgets. No formulas, no bank login, no ads." },
   { q: "iPhone or Android?", a: "iPhone early access comes first. Android will be announced separately. Joining this list doesn't create an app account." },
-  { q: "Can I use it outside India?", a: "Yes. Blyth uses ₹ for now. More currencies may come later." },
+  { q: "Can I use it outside India?", a: "Yes. Pick your currency when you start. Amounts are shown in it; Blyth never converts them." },
   { q: "Who's building Blyth?", a: "I'm Kshitij Gupta, an independent founder. I'm building the calm money app I always wanted. Follow the build on X: @gupta_1203." }
 ] as const;
 

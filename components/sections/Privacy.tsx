@@ -9,8 +9,7 @@
  *
  * Content
  *   - Overline: "Privacy"
- *   - Headline: 3-line "Your money / never / leaves your phone." with the
- *     last line in gold gradient
+ *   - Headline: "Your records. / Your choice." with the last line in gold
  *   - Sub-paragraph
  *   - 3-item checklist: lock, eye-with-strike, shield
  *
@@ -31,6 +30,8 @@ const CHECKLIST: Array<{ icon: IconName; label: string }> = [
   { icon: 'lock',   label: 'Your records stay on your phone' },
   { icon: 'eye',    label: 'No bank login needed' },
   { icon: 'shield', label: 'AI only when you ask, and you approve every entry' },
+  { icon: 'lock',   label: 'Face ID or a PIN locks the app' },
+  { icon: 'eye',    label: 'Hide every amount with one tap' },
 ];
 
 export function Privacy() {

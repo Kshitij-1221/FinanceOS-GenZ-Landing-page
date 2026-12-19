@@ -152,18 +152,18 @@ export function HeroV2() {
           <h1
             className="font-display herov2-h1 mx-auto mt-[22px]"
             style={{
-              fontSize: 'clamp(44px, 9vw, 104px)',
+              fontSize: 'clamp(34px, 6.4vw, 82px)',
               fontWeight: 900,
               letterSpacing: '-0.05em',
-              lineHeight: 0.92,
+              lineHeight: 0.95,
               color: 'var(--fg-strong)',
-              maxWidth: 980,
+              maxWidth: 1160,
               textWrap: 'balance',
             }}
           >
-            Watch your savings
+            Everything you have.
             <br />
-            <span className="gold-text">fill up.</span>
+            <span className="gold-text">Everything you'll save.</span>
           </h1>
         </Reveal>
         <Reveal delay={240}>
@@ -173,11 +173,11 @@ export function HeroV2() {
               fontSize: 'clamp(15px, 1.4vw, 18px)',
               lineHeight: 1.5,
               color: 'var(--fg-muted)',
-              maxWidth: 540,
+              maxWidth: 580,
               textWrap: 'pretty',
             }}
           >
-            Blyth turns your salary, bills, SIPs and spending into one simple jar, so you always know what's left to save.
+            Bank accounts, SIPs, bills and daily spends in one place. Blyth does the maths: one look shows what you own, and what you're on track to save this month. No spreadsheet.
           </p>
         </Reveal>
         <Reveal delay={360}>
@@ -199,7 +199,7 @@ export function HeroV2() {
               <span className="relative text-base">→</span>
             </a>
             <a
-              href="#how"
+              href="#demo"
               className="btn-ghost-gold press inline-flex items-center gap-1.5"
               style={{
                 padding: '14px 24px',
@@ -209,7 +209,7 @@ export function HeroV2() {
                 textDecoration: 'none',
               }}
             >
-              See how it works <span className="text-[15px]">↓</span>
+              See it work <span className="text-[15px]">↓</span>
             </a>
           </div>
         </Reveal>
@@ -221,7 +221,7 @@ export function HeroV2() {
                 className="inline-block h-1.5 w-1.5 rounded-full"
                 style={{ background: 'var(--success)' }}
               />
-              Stays on your phone
+              No bank login
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span
@@ -229,7 +229,7 @@ export function HeroV2() {
                 className="inline-block h-1.5 w-1.5 rounded-full"
                 style={{ background: 'var(--gold-soft)' }}
               />
-              Free to track
+              7 days free
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span
@@ -237,7 +237,7 @@ export function HeroV2() {
                 className="inline-block h-1.5 w-1.5 rounded-full"
                 style={{ background: 'var(--gold-soft)' }}
               />
-              AI optional
+              No spreadsheet
             </span>
           </div>
         </Reveal>

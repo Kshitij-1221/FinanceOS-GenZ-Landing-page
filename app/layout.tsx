@@ -11,13 +11,13 @@ export const viewport: Viewport = { themeColor: '#050505' };
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.getblyth.com'),
-  title: 'Blyth — Watch your savings fill up',
+  title: "Blyth — Everything you have. Everything you'll save.",
   description:
-    "Blyth turns your salary, bills, SIPs and spending into one simple jar, so you always know what's left to save. No bank login. Free to track.",
+    "Bank accounts, SIPs, bills and daily spends in one place. Blyth does the maths and shows what you own and what you'll save this month. No bank login, no spreadsheet. 7 days free.",
   openGraph: {
     siteName: 'Blyth',
-    title: 'Blyth — Watch your savings fill up',
-    description: "One simple jar that shows what's left to save. No bank login. Free to track.",
+    title: "Blyth — Everything you have. Everything you'll save.",
+    description: "Your money in one place, and what you'll save this month. Blyth does the maths. No bank login. 7 days free.",
     type: 'website',
   },
 };

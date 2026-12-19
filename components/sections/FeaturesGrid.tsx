@@ -41,40 +41,40 @@ type Item = {
 
 const FEATURES: Item[] = [
   {
-    title: "Know your month-end by mid-month",
-    kicker: "Forecast",
-    body: "See what you're on track to save by the 30th, updated with every entry.",
+    title: "Safe to spend, every day",
+    kicker: "Today",
+    body: "One number for today. Stay under it and the rest drops into your jar as a coin.",
     visual: <FeatureJarPulse />,
   },
   {
-    title: "Budgets that keep you honest",
+    title: "Say it, type it, or scan it",
+    kicker: "Add in seconds",
+    body: "Say \"Swiggy 320 on card\", tap one of your usuals, or drop in a UPI payment screenshot. You check, then save.",
+    visual: <FeatureAI />,
+  },
+  {
+    title: "Budgets that warn you early",
     kicker: "Budgets",
-    body: "Give each category a limit. Stay inside it and nothing changes. Go over, and your jar shows it instantly.",
+    body: "See \"ahead of pace\" on day 9, not \"over budget\" on day 28.",
     visual: <FeatureEnvelopes />,
+  },
+  {
+    title: "Card bills, counted once",
+    kicker: "Credit cards",
+    body: "Swipe your card today and Blyth sets the money aside for next month's bill, so nothing is counted twice.",
+    visual: <FeatureCardBill />,
+  },
+  {
+    title: "Everything you own, one number",
+    kicker: "Wealth",
+    body: "Bank accounts, SIPs, FDs and gold add up to your net worth, without a spreadsheet.",
+    visual: <FeaturePortfolio />,
   },
   {
     title: "Goals you can watch fill",
     kicker: "Goals",
     body: "Goa trip, new laptop, emergency fund. Set a target, add money when you can, and watch it fill.",
     visual: <FeatureGoals />,
-  },
-  {
-    title: "SIPs, FDs and gold, in one list",
-    kicker: "Investments",
-    body: "Keep every investment in one place. Your monthly SIPs come off the top, so your budget is always real.",
-    visual: <FeaturePortfolio />,
-  },
-  {
-    title: "Just say it",
-    kicker: "Optional AI",
-    body: "Type or say \"chai ₹50, cab ₹180\". Blyth turns it into entries. You check, then save.",
-    visual: <FeatureAI />,
-  },
-  {
-    title: "Stays on your phone",
-    kicker: "Private",
-    body: "Your records live on your device. Back up only when you choose.",
-    visual: <FeaturePrivacy />,
   },
 ];
 
@@ -216,9 +216,10 @@ function FeatureJarPulse() {
 // ── FeatureEnvelopes — 3 looping budget bars ─────────────────────────
 function FeatureEnvelopes() {
   const rows = [
-    { name: 'Food',      pct: 72, color: '#fcd34d' },               // gold — caution
-    { name: 'Transport', pct: 45, color: 'var(--success, #10b981)' }, // green — safe (was purple)
-    { name: 'Fun',       pct: 92, color: '#f43f5e' },               // danger — over budget
+    // Pace colours as in the app: green on pace, light red ahead of pace, red over.
+    { name: 'Food',      pct: 58, color: 'var(--success, #10b981)' },
+    { name: 'Transport', pct: 41, color: 'var(--success, #10b981)' },
+    { name: 'Fun',       pct: 81, color: '#fb7185' },
   ];
   return (
     <div className="flex w-[85%] flex-col gap-2.5">
@@ -236,7 +237,7 @@ function FeatureEnvelopes() {
             <span>{r.name}</span>
             <span
               className="font-mono"
-              style={{ color: r.pct > 85 ? 'var(--danger, #f43f5e)' : 'var(--fg, #e4e4e7)' }}
+              style={{ color: r.pct > 75 ? '#fb7185' : 'var(--fg, #e4e4e7)' }}
             >
               {r.pct}%
             </span>
@@ -398,52 +399,35 @@ function FeatureAI() {
   );
 }
 
-// ── FeaturePrivacy — gold padlock-on-shield ──────────────────────────
-function FeaturePrivacy() {
+// ── FeatureCardBill — card swipe set aside for next month's bill ─────
+function FeatureCardBill() {
   return (
-    <div className="flex flex-col items-center gap-2">
-      <svg
-        viewBox="0 0 60 64"
-        width="64"
-        height="68"
-        style={{ filter: 'drop-shadow(0 8px 20px rgba(212,175,55,0.4))' }}
-      >
-        <defs>
-          <linearGradient id="ft-priv" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#fde68a" />
-            <stop offset="100%" stopColor="#92691c" />
-          </linearGradient>
-        </defs>
-        {/* Shield body */}
-        <path
-          d="M30 4 L52 12 L52 32 Q52 52 30 60 Q8 52 8 32 L8 12 Z"
-          fill="rgba(252,211,77,0.10)"
-          stroke="rgba(252,211,77,0.4)"
-          strokeWidth={1.4}
-        />
-        {/* Shackle */}
-        <path
-          d="M20 30 V24 Q20 16 30 16 Q40 16 40 24 V30"
-          fill="none"
-          stroke="url(#ft-priv)"
-          strokeWidth={5}
-          strokeLinecap="round"
-        />
-        {/* Lock body + keyhole */}
-        <rect x={16} y={30} width={28} height={22} rx={5} fill="url(#ft-priv)" />
-        <circle cx={30} cy={40} r={2.5} fill="#3a2a08" />
-        <rect x={29} y={41} width={2} height={6} fill="#3a2a08" />
-      </svg>
+    <div className="flex w-[86%] items-center gap-3">
       <div
-        className="text-fg-muted"
+        aria-hidden="true"
+        className="relative shrink-0"
         style={{
-          fontSize: 9.5,
-          letterSpacing: '0.2em',
-          textTransform: 'uppercase',
-          fontWeight: 700,
+          width: 92,
+          height: 58,
+          borderRadius: 10,
+          background: 'linear-gradient(135deg, #3b4fd8 0%, #26318f 100%)',
+          boxShadow: '0 10px 24px rgba(38,49,143,0.45)',
         }}
       >
-        On your phone
+        <div style={{ position: 'absolute', left: 10, top: 12, width: 16, height: 12, borderRadius: 3, background: 'linear-gradient(135deg,#fde68a,#b8860b)' }} />
+        <div className="font-mono" style={{ position: 'absolute', left: 10, bottom: 8, fontSize: 8, color: 'rgba(255,255,255,0.8)', letterSpacing: '0.12em' }}>•••• 4021</div>
+      </div>
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <div className="flex items-center justify-between gap-2 text-fg" style={{ fontSize: 11.5 }}>
+          <span>Amazon</span>
+          <span className="font-mono">₹1,299</span>
+        </div>
+        <div className="overflow-hidden" style={{ height: 5, borderRadius: 999, background: 'rgba(255,255,255,0.06)' }}>
+          <div className="feat-bar-loop h-full rounded-full" style={{ width: '64%', background: '#fcd34d', boxShadow: '0 0 12px #fcd34d80' }} />
+        </div>
+        <div className="text-fg-muted" style={{ fontSize: 9.5, letterSpacing: '0.16em', textTransform: 'uppercase', fontWeight: 700 }}>
+          Set aside for Jan bill
+        </div>
       </div>
     </div>
   );

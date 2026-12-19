@@ -6,7 +6,7 @@
 import { LogoMark } from './LogoMark';
 
 const GROUPS = [
-  { title: 'Product', links: [{ label: 'Features', href: '#features' }, { label: 'How it works', href: '#how' }, { label: 'FAQ', href: '#faq' }] },
+  { title: 'Product', links: [{ label: 'Features', href: '#features' }, { label: 'How it works', href: '#how' }, { label: 'Pricing', href: '#pricing' }, { label: 'FAQ', href: '#faq' }] },
   { title: 'Company', links: [{ label: 'Contact', href: '/contact' }, { label: 'Privacy', href: '/privacy' }, { label: 'Early access', href: '/terms' }] },
 ];
 

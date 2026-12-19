@@ -410,6 +410,11 @@ html {
 /* ════════════════════════════════════════════════════════════════════
    PHONESHOWCASE — phone frames lift on hover, stage shrinks on mobile
    ════════════════════════════════════════════════════════════════════ */
+/* Outer showcase phones (Say it / Type it) only where there is room. */
+@media (max-width: 760px) {
+  .phone-outer { display: none; }
+}
+
 .phone-frame {
   transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
 }

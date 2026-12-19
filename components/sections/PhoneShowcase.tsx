@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * PhoneShowcase — three angled phone frames with scroll parallax.
+ * PhoneShowcase — five angled phone frames (real app captures) with scroll parallax.
  *
  * Ported 1:1 from landing-v2/sections-mid.jsx > PhoneShowcase.
  *
@@ -41,39 +41,43 @@ import { useEffect, useRef, useState } from 'react';
 import { Overline } from '../Overline';
 import { Reveal } from '../Reveal';
 
+// Real captures from the iOS app (Release Simulator build, invented demo
+// month "Aarav, ₹60,000 salary"; never a real ledger), 19 Dec 2026.
 const PHONES = [
   {
-    src:    '/img/screen-promise.png',
+    src:    '/img/app-speak.jpg',
+    label:  'Say it',
+    caption: '"Swiggy 320 on card"',
+    alt: 'Blyth add panel listening for a spoken expense',
+    rotate: -10, z: 0, base: 56, speed: -14, featured: false, outer: true,
+  },
+  {
+    src:    '/img/app-activity.jpg',
+    label:  'Activity',
+    caption: 'Every rupee, day by day',
+    alt: 'Blyth Activity: ₹9,274 spent this month, one bar per day and a week calendar of coin days',
+    rotate: -7, z: 1, base: 20, speed: -22, featured: false, outer: false,
+  },
+  {
+    src:    '/img/app-home.jpg',
     label:  'Home',
     caption: 'Your month, in one jar',
-    alt: "Blyth home screen with the Money Jar showing what's left this month",
-    rotate: -7,
-    z:      1,
-    base:   20,   // base translateY before parallax
-    speed:  -22,  // multiplied by `t` for parallax
-    featured: false,
+    alt: "Blyth Home: the jar says ₹27,983 left to save, all good, and ₹311 safe to spend today",
+    rotate: 0, z: 3, base: -20, speed: -38, featured: true, outer: false,
   },
   {
-    src:    '/img/screen-dashboard.png',
-    label:  'Log expense',
-    caption: 'Logged in two taps',
-    alt: 'Logging a ₹180 expense in Blyth',
-    rotate: 0,
-    z:      3,
-    base:   -20,
-    speed:  -38,
-    featured: true,
+    src:    '/img/app-wealth.jpg',
+    label:  'Wealth',
+    caption: "Everything you've built",
+    alt: 'Blyth Wealth: net worth ₹2,80,800 from bank accounts and investments, with coloured investment cards',
+    rotate: 7, z: 1, base: 20, speed: -22, featured: false, outer: false,
   },
   {
-    src:    '/img/screen-setup.png',
-    label:  'Goals',
-    caption: 'Every goal, filling up',
-    alt: 'Blyth goals screen with a Goa trip 25% funded',
-    rotate: 7,
-    z:      1,
-    base:   20,
-    speed:  -22,
-    featured: false,
+    src:    '/img/app-type.jpg',
+    label:  'Type it',
+    caption: 'Saved in two taps',
+    alt: 'Blyth add panel typing ₹320 for Swiggy under Food',
+    rotate: 10, z: 0, base: 56, speed: -14, featured: false, outer: true,
   },
 ] as const;
 
@@ -174,8 +178,9 @@ export function PhoneShowcase() {
           />
 
           {PHONES.map((p, i) => (
-            <Reveal key={p.src} delay={i * 180} y={p.featured ? 64 : 48}>
+            <Reveal key={p.src} delay={Math.abs(i - 2) * 160} y={p.featured ? 64 : 48} className={`relative ${p.outer ? 'phone-outer z-0' : p.featured ? 'z-[3]' : 'z-[1]'}`}>
               <PhoneFrame
+                outer={p.outer}
                 src={p.src}
                 label={p.label}
                 caption={p.caption}
@@ -204,6 +209,8 @@ interface PhoneFrameProps {
   translateY?: number;
   z?: number;
   featured?: boolean;
+  /** Far-left / far-right phones: smaller, tucked behind their neighbours. */
+  outer?: boolean;
 }
 
 function PhoneFrame({
@@ -215,11 +222,12 @@ function PhoneFrame({
   translateY = 0,
   z = 1,
   featured = false,
+  outer = false,
 }: PhoneFrameProps) {
   const [imgError, setImgError] = useState(false);
 
-  const innerW = featured ? 264 : 244;
-  const innerH = featured ? 572 : 528;
+  const innerW = featured ? 264 : outer ? 214 : 244;
+  const innerH = featured ? 572 : outer ? 464 : 528;
 
   return (
     <div
@@ -234,7 +242,7 @@ function PhoneFrame({
         boxShadow: featured
           ? '0 36px 90px rgba(0,0,0,0.65), 0 0 50px rgba(212,175,55,0.20)'
           : '0 22px 60px rgba(0,0,0,0.55)',
-        margin: featured ? '0 -10px' : '0',
+        margin: featured ? '0 -10px' : outer ? '0 -18px' : '0',
       }}
     >
       <div
@@ -255,25 +263,6 @@ function PhoneFrame({
             className="h-full w-full"
             style={{ objectFit: 'cover', objectPosition: 'top' }}
           />
-        )}
-
-        {/* Keep the brand label current over the legacy dashboard capture. */}
-        {!imgError && src === '/img/screen-dashboard.png' && (
-          <div
-            aria-hidden="true"
-            className="absolute font-display font-extrabold text-white"
-            style={{
-              left: '14%',
-              top: '7.1%',
-              width: '28%',
-              height: '2.2%',
-              background: '#080808',
-              fontSize: 9,
-              lineHeight: '12px',
-            }}
-          >
-            Blyth
-          </div>
         )}
 
         {/* Notch overlay — sits at top centre of the inner phone screen */}
